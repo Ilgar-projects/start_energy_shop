@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}СТАРТ — ассортимент{% endblock %}
+{% block body_class %}catalog-body{% endblock %}
+
+{% block content %}
+<main class="catalog-screen">
+    <header class="catalog-header">
+        <a class="back-link" href="{% url 'home' %}">← назад</a>
+        <div class="catalog-brand">СТАРТ</div>
+        <h1>Весь ассортимент</h1>
+        <p class="catalog-subtitle">4 вкуса. Яркий дизайн. Выбери свой заряд.</p>
+    </header>
+
+    <section class="product-grid">
+        {% for product in products %}
+        <article class="product-card theme-{{ product.can_theme }}">
+            <div class="product-can-wrap">
+                <img
+                    class="product-can-image"
+                    src="{% static 'img/cans/' %}{{ product.slug }}.png"
+                    alt="{{ product.title }}"
+                >
+            </div>
+            <div class="product-name-en">{{ product.title }}</div>
+            <h2>{{ product.taste }}</h2>
+            <p class="accent-copy">{{ product.accent_text }}</p>
+            <p class="stock">В наличии: <strong>{{ product.stock }} шт.</strong></p>
+            <button type="button" class="pickup-btn">Забрать</button>
+        </article>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}СТАРТ — энергия с первого глотка{% endblock %}
+{% block body_class %}landing-body{% endblock %}
+
+{% block content %}
+<main class="landing-screen">
+    <section class="phone-stage" aria-label="Главный экран СТАРТ">
+        <a class="hero-link" href="{% url 'catalog' %}" aria-label="Открыть каталог СТАРТ">
+            <div class="hero-art-shell">
+                <img class="hero-art" src="{% static 'img/landing/hero-art.png' %}" alt="СТАРТ Neon Berry">
+            </div>
+        </a>
+    </section>
+</main>
+{% endblock %}
